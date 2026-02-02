@@ -35,7 +35,7 @@ fn native(p:vec3<f32>)->vec3<f32>{
 @vertex
 fn main(@location(0) position:vec3<f32>)->VertexOutput{
   var output : VertexOutput;
-  var p=rotate(native(position)+uni.constants.yzw,uni.rot);
+  var p=(rotate(native(position),uni.rot)+uni.constants.yzw);
   let dist:f32=sphericaldist(position);
   p=vec3<f32>(p.xy/(1.4142*p.z),p.z*0.00001);
   p.y*=uni.constants.x;
